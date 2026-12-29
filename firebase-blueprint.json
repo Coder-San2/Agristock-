@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "An agricultural product in the inventory.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "brand": { "type": "string", "maxLength": 100 },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 30, "description": "e.g., kg, liter, bag, packet, unit" },
+        "quantity": { "type": "number" },
+        "minQuantity": { "type": "number", "description": "Threshold for low stock alert" },
+        "expiryDate": { "type": "string", "format": "date", "maxLength": 20 },
+        "price": { "type": "number" },
+        "category": { "type": "string", "maxLength": 100 }
+      },
+      "required": ["name", "unit", "quantity", "minQuantity", "price"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "A customer of the shop.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "isLoyal": { "type": "boolean" },
+        "totalSpent": { "type": "number" },
+        "lastPurchaseDate": { "type": "string", "format": "date-time", "maxLength": 40 }
+      },
+      "required": ["name", "phone"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "A transaction record.",
+      "type": "object",
+      "properties": {
+        "customerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "items": { "type": "array" },
+        "totalAmount": { "type": "number" },
+        "discount": { "type": "number" },
+        "finalAmount": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time", "maxLength": 40 }
+      },
+      "required": ["customerName", "items", "totalAmount", "discount", "finalAmount", "timestamp"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Inventory of products."
+    },
+    "/customers/{customerId}": {
+      "schema": "Customer",
+      "description": "Customer database containing customer contact info."
+    },
+    "/customers/{customerId}/purchases/{purchaseId}": {
+      "schema": "Sale",
+      "description": "Individual customer purchase history subcollection."
+    },
+    "/sales/{saleId}": {
+      "schema": "Sale",
+      "description": "Global sales records for reporting."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "AgriStock Manager",
+  "description": "Smart inventory and billing management for agricultural shops with AI-powered customer analysis and stock alerts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
